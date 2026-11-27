@@ -43,9 +43,16 @@ function htmlPerformancePlugin(): Plugin {
       }
       body {
         margin: 0;
+        padding: 0;
         background-color: #F8F9FA;
         color: #183a47;
+        overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
       }
     </style>`;
       html = html.replace('</head>', `${criticalCss}\n  </head>`);

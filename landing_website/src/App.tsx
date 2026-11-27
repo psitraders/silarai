@@ -1162,6 +1162,7 @@ export default function App() {
             onSelectManufacturingPage={(id) => handleNavigateManufacturing(id)}
             onOpenAiDiscoveryModal={() => setAiDiscoveryModalOpen(true)}
             onNavigateContactUs={handleNavigateContactUs}
+            onNavigateLaunchOnlineStore={handleNavigateLaunchOnlineStore}
             onGoHome={handleBackToHome}
           />
         </Suspense>

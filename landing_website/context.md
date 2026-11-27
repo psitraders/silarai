@@ -3,7 +3,7 @@
 > **Authoritative project reference.** Read this before implementing features, fixing bugs, or refactoring.
 > Update this file whenever architecture, behaviour, workflows, or features change.
 
-Last updated: 2026-10-31
+Last updated: 2026-11-27
 
 ---
 
@@ -15,7 +15,7 @@ Marketing / lead-generation website for **SilarAI**, an AI commerce platform (AI
 
 Two primary business goals:
 
-1. **Convert visitors into demo requests** — `BookDemoModal` / `ContactUsPage` → pre-filled `mailto:` handoff → the visitor presses Send.
+1. **Convert visitors into demo requests** — `BookDemoModal` / `ContactUsPage` → pre-filled `mailto:` handoff → the visitor presses Send. Since 2026-11-27 the Navbar's "Book a demo" and "Login" buttons both link to the dashboard sign-in (`https://app.silarai.com/login`); the demo form is opened by the other CTAs (hero, pricing, final CTA, sections).
 2. **Rank and get cited** — extensive keyword-cluster content, per-view JSON-LD schema, and a set of machine-readable knowledge files under `/ai/`.
 
 ---
@@ -327,7 +327,7 @@ Styling is Tailwind utility classes inline in components — no CSS modules, no 
 ## 6. Key Components
 
 ### Shell & navigation
-- **`Navbar.tsx`** (863 lines) — sticky mega-menu; receives ~14 navigation callbacks from `App`. All navigation is prop-drilled callbacks, not context.
+- **`Navbar.tsx`** (~970 lines) — sticky mega-menu; receives ~14 navigation callbacks from `App`. All navigation is prop-drilled callbacks, not context. Right-hand CTAs (desktop, mobile bar and mobile menu): **Login** and **Book a demo**, both plain links to `https://app.silarai.com/login` (2026-11-27); `onBookDemo` is still used inside the mega-menu.
 - **`Footer.tsx`** — mirrors the Navbar's link surface (same callback prop set).
 - **`SilarAiBrandLogo.tsx`** — brand mark used by Navbar and Footer.
 
@@ -417,7 +417,7 @@ Build: `npm run build` → output `dist/`.
 - **`responseOverrides.404`** → rewrite to `/index.html` with status 200
 - **`410 Gone`** (2026-10-31) for retired WordPress paths: `/wp-admin/*`, `/wp-content/*`, `/wp-includes/*`, `/wp-json/*`, `/wp-login.php`, `/xmlrpc.php`, `/feed`, `/feed/*`
 
-`vite.config.ts` adds a **build-only** `htmlPerformancePlugin` (2026-10-19): the main stylesheet loads non-blocking (`media="print"` swap + `<noscript>` fallback), the hero image (`shopping_assistant_ui*.webp`, the LCP element) is preloaded, and a small inline `<style id="critical-theme">` sets base colours/typography to avoid a flash of unstyled content. `/*.webmanifest` is in the `navigationFallback` exclusions.
+`vite.config.ts` adds a **build-only** `htmlPerformancePlugin` (2026-10-19): the main stylesheet loads non-blocking (`media="print"` swap + `<noscript>` fallback), the hero image (`shopping_assistant_ui*.webp`, the LCP element) is preloaded, and a small inline `<style id="critical-theme">` sets base colours/typography (plus `body { overflow-x: hidden }` and `#root { min-height: 100vh; display: flex; flex-direction: column }`, 2026-11-27) to avoid a flash of unstyled content. `/*.webmanifest` is in the `navigationFallback` exclusions.
 
 The former 301 redirects for legacy WordPress paths (`/blog*`, `/wp-content*`, `/wp-admin*`, `/wp-login.php`, `/feed*` → `blog.silarai.com`) were **removed on 2026-09-04** — the WordPress blog was retired rather than migrated. See `DEPLOYMENT.md`'s status note for the full picture.
 

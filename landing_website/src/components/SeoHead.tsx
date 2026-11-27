@@ -1056,8 +1056,8 @@ function getPageMetadata(
     }
 
     case 'ai-shopping-assistant': {
-      let title = 'AI Shopping Assistant for Ecommerce | Conversational AI | SilarAI';
-      let description = 'Leading AI Shopping Assistant for ecommerce stores. Deliver 20+ language voice search, visual camera discovery, and 1-click agentic checkout to boost sales.';
+      let title = 'AI Shopping Assistant for 1,000 to 1M+ SKUs | SilarAI';
+      let description = "Search 1,000 to 1M+ SKUs in <200ms. SilarAI's AI ecommerce assistant parses buyer intent with zero hallucinations. Boost catalog sales—book your demo.";
       let subTitle = 'Agentic AI Voice & Conversational Search';
 
       if (shoppingSub === 2) {

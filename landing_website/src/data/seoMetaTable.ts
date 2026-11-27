@@ -107,7 +107,7 @@ export const RAW_SEO_META_ENTRIES = [
     ],
     searchIntent: 'Commercial' as const,
     ctrHook: 'Plans From $10/mo • Instant ROI Estimator • Zero Rev Share',
-    ctrShortDescription: 'Transparent AI commerce plans from $10/mo with zero rev share.',
+    ctrShortDescription: 'Transparent AI commerce plans from $10/mo with zero fees.',
     schemaType: 'SoftwareApplication & WebPage',
   },
   {

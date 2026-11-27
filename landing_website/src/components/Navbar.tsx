@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Bot, ChevronDown, Menu, X, ArrowRight, Sparkles, Building2, ShoppingBag, ShieldCheck, TrendingUp, Rocket } from 'lucide-react';
+import { Bot, ChevronDown, Menu, X, ArrowRight, Sparkles, Building2, ShoppingBag, ShieldCheck, TrendingUp, Rocket, LogIn } from 'lucide-react';
 import { SilarAiBrandLogo } from './SilarAiBrandLogo';
 
 interface NavbarProps {
@@ -257,6 +257,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={() => {
                 scrollToSection('products');
               }}
+              style={{
+                marginRight: '0px'
+              }}
               className="px-3 py-2 text-sm font-semibold rounded-lg transition-colors cursor-pointer text-slate-700 hover:text-slate-950 hover:bg-slate-100/80"
               title="Navigate to Core Products section and link pages"
             >
@@ -292,6 +295,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 height: '38px',
                 marginTop: '-2px',
                 marginLeft: '-6px',
+                marginRight: '17px',
+                marginBottom: '0px',
               }}
               className="font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 text-slate-800 bg-peach-100/80 hover:bg-peach-200 border border-peach-200"
             >
@@ -301,21 +306,46 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Right Action CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-3">
-            <button
-              onClick={onBookDemo}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold rounded-full transition-all transform hover:scale-[1.02] active:scale-95 shadow-md bg-gradient-to-r from-[#F48C68] via-[#F47A38] to-[#E97A52] hover:from-[#F47A38] hover:to-[#DE6B44] text-white shadow-coral-500/25 cursor-pointer"
+          <div className="hidden lg:flex items-center gap-2.5">
+            <a
+              href="https://app.silarai.com/login"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-full text-slate-700 hover:text-slate-950 bg-slate-100 hover:bg-slate-200/90 border border-slate-200/90 transition-all cursor-pointer shrink-0"
+              title="Login to SilarAI"
             >
-              <span>Book Demo</span>
+              <LogIn className="w-3.5 h-3.5 text-slate-600" />
+              <span>Login</span>
+            </a>
+
+            <a
+              href="https://app.silarai.com/login"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2 text-sm font-bold rounded-full transition-all transform hover:scale-[1.02] active:scale-95 shadow-md bg-gradient-to-r from-[#F48C68] via-[#F47A38] to-[#E97A52] hover:from-[#F47A38] hover:to-[#DE6B44] text-white shadow-coral-500/25 cursor-pointer shrink-0"
+              title="Book a demo with SilarAI"
+            >
+              <span>Book a demo</span>
               <ArrowRight className="w-4 h-4 text-white" />
-            </button>
+            </a>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Actions & Menu Button */}
           <div className="flex lg:hidden items-center gap-2">
+            <a
+              href="https://app.silarai.com/login"
+              className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold rounded-full text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200/90 transition-all"
+              title="Login"
+            >
+              <LogIn className="w-3 h-3 text-slate-600" />
+              <span>Login</span>
+            </a>
+            <a
+              href="https://app.silarai.com/login"
+              className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold rounded-full text-white bg-gradient-to-r from-[#F48C68] to-[#E97A52] shadow-sm"
+              title="Book a demo"
+            >
+              <span>Book a demo</span>
+            </a>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl transition-colors text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-darkteal-800"
+              className="p-2 rounded-xl transition-colors text-slate-700 hover:text-slate-950 hover:bg-slate-100"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -387,17 +417,23 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </div>
 
-          <div className="pt-4 border-t border-slate-200 dark:border-darkteal-800 space-y-3">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onBookDemo();
-              }}
-              className="w-full py-3 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md shadow-blue-500/20 flex items-center justify-center gap-2"
+          <div className="pt-4 border-t border-slate-200 dark:border-darkteal-800 space-y-2.5">
+            <a
+              href="https://app.silarai.com/login"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-2.5 text-sm font-bold text-white bg-gradient-to-r from-[#F48C68] via-[#F47A38] to-[#E97A52] hover:from-[#F47A38] hover:to-[#DE6B44] rounded-xl shadow-md shadow-coral-500/20 flex items-center justify-center gap-2"
             >
-              Book Demo
+              <span>Book a demo</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
+            <a
+              href="https://app.silarai.com/login"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-2.5 text-sm font-bold text-slate-800 bg-slate-100 hover:bg-slate-200 border border-slate-200/90 rounded-xl flex items-center justify-center gap-2"
+            >
+              <LogIn className="w-4 h-4 text-slate-600" />
+              <span>Login</span>
+            </a>
           </div>
         </div>
       )}

@@ -41,4 +41,5 @@ def norm(s):
     s = re.sub(r'(\$\{(?:CANONICAL_HOST|origin|BASE_URL|baseUrl)\}(/[^`\s#]*?[A-Za-z0-9_\-}]))/(?=[`#])', tpl_strip, s)
     return s
 src, dst = sys.argv[1], sys.argv[2]
-open(dst, 'w', encoding='utf-8', newline='').write(norm(open(src, encoding='utf-8').read()))
+text = norm(open(src, encoding='utf-8').read())  # read before opening dst, so src == dst is safe
+open(dst, 'w', encoding='utf-8', newline='').write(text)
